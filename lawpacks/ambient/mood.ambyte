@@ -1,0 +1,31 @@
+package studio.ambient.tool@1;
+use lawpack studio.ambient@1 digest "sha256:9954fa837a8e97f743fb900b9167a9e4a93e5f782561727334f49e10812df0b1" as ambient;
+
+type MoodInput = {
+  bpm: U64,
+  intensity: U64,
+  tension: U64,
+  bassBoost: Bool
+};
+
+intent shape(input: MoodInput) returns ambient.AmbientParams
+ profile ambient.compute basis none budget <= ambient.budget {
+  let bpm: U64 = if (input.bpm < 40) then 40 else if (input.bpm > 120) then 120 else input.bpm;
+  let intensity: U64 = if (input.intensity > 1000) then 1000 else input.intensity;
+  let tension: U64 = if (input.tension > 1000) then 1000 else input.tension;
+  let bassWeight: U64 = if (input.bassBoost) then 920 else 780;
+  let space: U64 = if (tension > 600) then 680 else 840;
+  let brightness: U64 = if (intensity > 700) then 460 else 320;
+  let masterGain: U64 = 780;
+  let rootMidi: U64 = 38;
+  return {
+    bassWeight,
+    bpm,
+    brightness,
+    intensity,
+    masterGain,
+    rootMidi,
+    space,
+    tension
+  };
+}

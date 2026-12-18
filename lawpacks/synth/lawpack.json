@@ -1,0 +1,138 @@
+{
+  "schema": "edict.lawpack-build/v1",
+  "outputDirectory": "vendor/synth",
+  "dependencyBundles": [],
+  "lawpack": {
+    "schema": "edict.lawpack-authoring/v1",
+    "id": "studio.synth",
+    "version": "1",
+    "acceptedCoreAbi": ["edict.core/v1"],
+    "dependencies": [],
+    "exportsCoordinate": "studio.synth.exports/v1",
+    "exports": {
+      "types": [
+        {
+          "coordinate": "studio.synth@1.NoteEvent",
+          "definition": "Record<channel:U64,durationTicks:U64,midi:U64,startTick:U64,velocity:U64>"
+        },
+        {
+          "coordinate": "studio.synth@1.OscillatorPatch",
+          "definition": "Record<attackMs:U64,cutoffHz:U64,decayMs:U64,detuneCents:U64,releaseMs:U64,resonance:U64,sustain:U64,waveform:U64>"
+        },
+        {
+          "coordinate": "studio.synth@1.DelaySpec",
+          "definition": "Record<damp:U64,feedback:U64,leftMs:U64,mix:U64,rightMs:U64>"
+        },
+        {
+          "coordinate": "studio.synth@1.ReverbSpec",
+          "definition": "Record<damp:U64,mix:U64,roomSize:U64>"
+        },
+        {
+          "coordinate": "studio.synth@1.TrackSpec",
+          "definition": "Record<bpm:U64,delay:Record<damp:U64,feedback:U64,leftMs:U64,mix:U64,rightMs:U64>,notes:List<Record<channel:U64,durationTicks:U64,midi:U64,startTick:U64,velocity:U64>,max=64>,patches:List<Record<attackMs:U64,cutoffHz:U64,decayMs:U64,detuneCents:U64,releaseMs:U64,resonance:U64,sustain:U64,waveform:U64>,max=8>,reverb:Record<damp:U64,mix:U64,roomSize:U64>,ticksPerBeat:U64>"
+        }
+      ],
+      "constants": [],
+      "pureFunctions": [],
+      "effects": [],
+      "obstructions": [],
+      "operationProfiles": {
+        "studio.synth@1.compute": {
+          "opticTemplate": {
+            "opticKind": "affectReintegration",
+            "boundaryKind": "affect",
+            "supportPolicy": "studio.synth@1.inputSupport",
+            "lossDisposition": "studio.synth@1.lossless",
+            "apertureRequirement": {
+              "kind": "abstractFootprintObligation",
+              "reference": "studio.synth@1.inputFootprint"
+            }
+          },
+          "effectPredicate": "studio.synth@1.noEffects"
+        }
+      }
+    },
+    "targetAdapters": [
+      {
+        "coordinate": "studio.synth.echo-adapter/v1",
+        "output": "adapter.cbor",
+        "acceptedTargetProfile": {
+          "id": "echo.dpo@1",
+          "digest": "sha256:2e2494121aecf5e6a2d920f5fb85408825d394765fad41484c416397c920fb04"
+        },
+        "acceptedTargetIr": {
+          "id": "echo.span-ir/v1",
+          "digest": "sha256:0057167e68f50c99dcce087b3e1cd677d17c5d1dc238bdb52d89469e1472fc2f"
+        },
+        "operationProfiles": {
+          "studio.synth@1.compute": {
+            "core": "continuum.profile.read-write/v1",
+            "semanticEffects": [],
+            "budgetObligation": "studio.synth@1.budget",
+            "targetConfiguration": {
+              "local": "configuration"
+            }
+          }
+        },
+        "effectImplementations": {},
+        "budgets": {
+          "studio.synth@1.budget": {
+            "maxSteps": 8388608,
+            "maxAllocatedBytes": 16777216,
+            "maxOutputBytes": 8388608
+          }
+        }
+      }
+    ],
+    "verifier": {
+      "class": "declarative",
+      "ruleset": {
+        "local": "rules"
+      }
+    },
+    "compatibility": {
+      "local": "compatibility"
+    },
+    "conformanceFixtureCorpus": {
+      "local": "fixtures"
+    },
+    "localResources": [
+      {
+        "name": "configuration",
+        "coordinate": "echo.operation-lowering-configuration/v1",
+        "output": "configuration.cbor",
+        "value": {
+          "apiVersion": "echo.operation-lowering-configuration/v1",
+          "programKind": "compiler-produced-bounded-pure/v1"
+        }
+      },
+      {
+        "name": "rules",
+        "coordinate": "studio.synth.rules/v1",
+        "output": "rules.cbor",
+        "value": {
+          "profile": "studio.synth@1.compute",
+          "semanticEffects": []
+        }
+      },
+      {
+        "name": "compatibility",
+        "coordinate": "studio.synth.compatibility/v1",
+        "output": "compatibility.cbor",
+        "value": {
+          "core": "edict.core/v1",
+          "target": "echo.span-ir/v1"
+        }
+      },
+      {
+        "name": "fixtures",
+        "coordinate": "studio.synth.fixtures/v1",
+        "output": "fixtures.cbor",
+        "value": {
+          "bpm": 72,
+          "ticksPerBeat": 4
+        }
+      }
+    ]
+  }
+}

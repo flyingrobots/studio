@@ -1,0 +1,18 @@
+{
+  "schema": "edict.application/v1",
+  "coordinate": "studio.ambient.tool@1",
+  "sources": ["Mood.edict"],
+  "lawpacks": [
+    {
+      "manifest": "vendor/ambient/manifest.cbor",
+      "exports": "vendor/ambient/exports.cbor",
+      "adapter": "vendor/ambient/adapter.cbor",
+      "targetConfiguration": "vendor/ambient/configuration.cbor"
+    }
+  ],
+  "target": {
+    "profile": "echo.dpo@1",
+    "providerPackage": "provider"
+  },
+  "outputDirectory": "application-output"
+}

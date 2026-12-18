@@ -1,0 +1,18 @@
+{
+  "schema": "edict.application/v1",
+  "coordinate": "studio.instrument.voice@1",
+  "sources": ["Instrument.edict"],
+  "lawpacks": [
+    {
+      "manifest": "vendor/instrument/manifest.cbor",
+      "exports": "vendor/instrument/exports.cbor",
+      "adapter": "vendor/instrument/adapter.cbor",
+      "targetConfiguration": "vendor/instrument/configuration.cbor"
+    }
+  ],
+  "target": {
+    "profile": "echo.dpo@1",
+    "providerPackage": "provider"
+  },
+  "outputDirectory": "application-output"
+}

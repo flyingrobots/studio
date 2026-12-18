@@ -1,0 +1,7 @@
+Studio
+Copyright 2026 James Ross
+
+The initial Ambyte music lawpacks and Rust audio renderer were adapted from
+flyingrobots/desk at fb6a989 under the Apache License, Version 2.0.
+Studio assigns independent lawpack coordinates and preserves active voices
+and effects between bars in the live mixer.

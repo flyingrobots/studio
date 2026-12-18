@@ -1,0 +1,18 @@
+{
+  "schema": "edict.application/v1",
+  "coordinate": "studio.synth.track@1",
+  "sources": ["Track.edict"],
+  "lawpacks": [
+    {
+      "manifest": "vendor/synth/manifest.cbor",
+      "exports": "vendor/synth/exports.cbor",
+      "adapter": "vendor/synth/adapter.cbor",
+      "targetConfiguration": "vendor/synth/configuration.cbor"
+    }
+  ],
+  "target": {
+    "profile": "echo.dpo@1",
+    "providerPackage": "provider"
+  },
+  "outputDirectory": "application-output"
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "edict.lawpack-build/v1",
+  "outputDirectory": "vendor/instrument",
+  "dependencyBundles": [],
+  "lawpack": {
+    "schema": "edict.lawpack-authoring/v1",
+    "id": "studio.instrument",
+    "version": "1",
+    "acceptedCoreAbi": ["edict.core/v1"],
+    "dependencies": [],
+    "exportsCoordinate": "studio.instrument.exports/v1",
+    "exports": {
+      "types": [
+        {
+          "coordinate": "studio.instrument@1.InstrumentSpec",
+          "definition": "Record<attackMs:U64,cutoffHz:U64,decayMs:U64,detuneCents:U64,fmIndex:U64,fmRatio:U64,lfoDepth:U64,lfoHz:U64,name:Bytes<max=32>,releaseMs:U64,resonance:U64,subMix:U64,sustain:U64,waveform:U64>"
+        },
+        {
+          "coordinate": "studio.instrument@1.InstrumentNote",
+          "definition": "Record<durationTicks:U64,midi:U64,startTick:U64,velocity:U64>"
+        }
+      ],
+      "constants": [],
+      "pureFunctions": [],
+      "effects": [],
+      "obstructions": [],
+      "operationProfiles": {
+        "studio.instrument@1.compute": {
+          "opticTemplate": {
+            "opticKind": "affectReintegration",
+            "boundaryKind": "affect",
+            "supportPolicy": "studio.instrument@1.inputSupport",
+            "lossDisposition": "studio.instrument@1.lossless",
+            "apertureRequirement": {
+              "kind": "abstractFootprintObligation",
+              "reference": "studio.instrument@1.inputFootprint"
+            }
+          },
+          "effectPredicate": "studio.instrument@1.noEffects"
+        }
+      }
+    },
+    "targetAdapters": [
+      {
+        "coordinate": "studio.instrument.echo-adapter/v1",
+        "output": "adapter.cbor",
+        "acceptedTargetProfile": {
+          "id": "echo.dpo@1",
+          "digest": "sha256:2e2494121aecf5e6a2d920f5fb85408825d394765fad41484c416397c920fb04"
+        },
+        "acceptedTargetIr": {
+          "id": "echo.span-ir/v1",
+          "digest": "sha256:0057167e68f50c99dcce087b3e1cd677d17c5d1dc238bdb52d89469e1472fc2f"
+        },
+        "operationProfiles": {
+          "studio.instrument@1.compute": {
+            "core": "continuum.profile.read-write/v1",
+            "semanticEffects": [],
+            "budgetObligation": "studio.instrument@1.budget",
+            "targetConfiguration": {
+              "local": "configuration"
+            }
+          }
+        },
+        "effectImplementations": {},
+        "budgets": {
+          "studio.instrument@1.budget": {
+            "maxSteps": 8388608,
+            "maxAllocatedBytes": 16777216,
+            "maxOutputBytes": 8388608
+          }
+        }
+      }
+    ],
+    "verifier": {
+      "class": "declarative",
+      "ruleset": {
+        "local": "rules"
+      }
+    },
+    "compatibility": {
+      "local": "compatibility"
+    },
+    "conformanceFixtureCorpus": {
+      "local": "fixtures"
+    },
+    "localResources": [
+      {
+        "name": "configuration",
+        "coordinate": "echo.operation-lowering-configuration/v1",
+        "output": "configuration.cbor",
+        "value": {
+          "apiVersion": "echo.operation-lowering-configuration/v1",
+          "programKind": "compiler-produced-bounded-pure/v1"
+        }
+      },
+      {
+        "name": "rules",
+        "coordinate": "studio.instrument.rules/v1",
+        "output": "rules.cbor",
+        "value": {
+          "profile": "studio.instrument@1.compute",
+          "semanticEffects": []
+        }
+      },
+      {
+        "name": "compatibility",
+        "coordinate": "studio.instrument.compatibility/v1",
+        "output": "compatibility.cbor",
+        "value": {
+          "core": "edict.core/v1",
+          "target": "echo.span-ir/v1"
+        }
+      },
+      {
+        "name": "fixtures",
+        "coordinate": "studio.instrument.fixtures/v1",
+        "output": "fixtures.cbor",
+        "value": {
+          "waveform": 5,
+          "cutoffHz": 280
+        }
+      }
+    ]
+  }
+}

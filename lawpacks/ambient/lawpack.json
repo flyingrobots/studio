@@ -1,0 +1,140 @@
+{
+  "schema": "edict.lawpack-build/v1",
+  "outputDirectory": "vendor/ambient",
+  "dependencyBundles": [],
+  "lawpack": {
+    "schema": "edict.lawpack-authoring/v1",
+    "id": "studio.ambient",
+    "version": "1",
+    "acceptedCoreAbi": ["edict.core/v1"],
+    "dependencies": [],
+    "exportsCoordinate": "studio.ambient.exports/v1",
+    "exports": {
+      "types": [
+        {
+          "coordinate": "studio.ambient@1.AmbientParams",
+          "definition": "Record<bassWeight:U64,bpm:U64,brightness:U64,intensity:U64,masterGain:U64,rootMidi:U64,space:U64,tension:U64>"
+        },
+        {
+          "coordinate": "studio.ambient@1.MoodPreset",
+          "definition": "Record<label:String<max=32,canonical=raw-utf8>,params:Record<bassWeight:U64,bpm:U64,brightness:U64,intensity:U64,masterGain:U64,rootMidi:U64,space:U64,tension:U64>>"
+        },
+        {
+          "coordinate": "studio.ambient@1.RenderRequest",
+          "definition": "Record<frames:U64,params:Record<bassWeight:U64,bpm:U64,brightness:U64,intensity:U64,masterGain:U64,rootMidi:U64,space:U64,tension:U64>,sampleRate:U64>"
+        },
+        {
+          "coordinate": "studio.ambient@1.AudioChunk",
+          "definition": "Record<byteCount:U64,digest:Bytes<exact=32>,pcmBytes:Bytes<max=64000>>"
+        }
+      ],
+      "constants": [],
+      "pureFunctions": [],
+      "effects": [],
+      "obstructions": [],
+      "operationProfiles": {
+        "studio.ambient@1.compute": {
+          "opticTemplate": {
+            "opticKind": "affectReintegration",
+            "boundaryKind": "affect",
+            "supportPolicy": "studio.ambient@1.inputSupport",
+            "lossDisposition": "studio.ambient@1.lossless",
+            "apertureRequirement": {
+              "kind": "abstractFootprintObligation",
+              "reference": "studio.ambient@1.inputFootprint"
+            }
+          },
+          "effectPredicate": "studio.ambient@1.noEffects"
+        }
+      }
+    },
+    "targetAdapters": [
+      {
+        "coordinate": "studio.ambient.echo-adapter/v1",
+        "output": "adapter.cbor",
+        "acceptedTargetProfile": {
+          "id": "echo.dpo@1",
+          "digest": "sha256:2e2494121aecf5e6a2d920f5fb85408825d394765fad41484c416397c920fb04"
+        },
+        "acceptedTargetIr": {
+          "id": "echo.span-ir/v1",
+          "digest": "sha256:0057167e68f50c99dcce087b3e1cd677d17c5d1dc238bdb52d89469e1472fc2f"
+        },
+        "operationProfiles": {
+          "studio.ambient@1.compute": {
+            "core": "continuum.profile.read-write/v1",
+            "semanticEffects": [],
+            "budgetObligation": "studio.ambient@1.budget",
+            "targetConfiguration": {
+              "local": "configuration"
+            }
+          }
+        },
+        "effectImplementations": {},
+        "budgets": {
+          "studio.ambient@1.budget": {
+            "maxSteps": 8388608,
+            "maxAllocatedBytes": 16777216,
+            "maxOutputBytes": 8388608
+          }
+        }
+      }
+    ],
+    "verifier": {
+      "class": "declarative",
+      "ruleset": {
+        "local": "rules"
+      }
+    },
+    "compatibility": {
+      "local": "compatibility"
+    },
+    "conformanceFixtureCorpus": {
+      "local": "fixtures"
+    },
+    "localResources": [
+      {
+        "name": "configuration",
+        "coordinate": "echo.operation-lowering-configuration/v1",
+        "output": "configuration.cbor",
+        "value": {
+          "apiVersion": "echo.operation-lowering-configuration/v1",
+          "programKind": "compiler-produced-bounded-pure/v1"
+        }
+      },
+      {
+        "name": "rules",
+        "coordinate": "studio.ambient.rules/v1",
+        "output": "rules.cbor",
+        "value": {
+          "profile": "studio.ambient@1.compute",
+          "semanticEffects": []
+        }
+      },
+      {
+        "name": "compatibility",
+        "coordinate": "studio.ambient.compatibility/v1",
+        "output": "compatibility.cbor",
+        "value": {
+          "core": "edict.core/v1",
+          "target": "echo.span-ir/v1"
+        }
+      },
+      {
+        "name": "fixtures",
+        "coordinate": "studio.ambient.fixtures/v1",
+        "output": "fixtures.cbor",
+        "value": {
+          "bpm": 64,
+          "rootMidi": 38,
+          "intensity": 650,
+          "bassWeight": 850,
+          "space": 800,
+          "brightness": 350,
+          "tension": 250,
+          "masterGain": 780
+        }
+      }
+    ]
+  }
+}

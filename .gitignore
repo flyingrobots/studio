@@ -1,0 +1,3 @@
+/target/
+/lawpacks/*/vendor/
+/lawpacks/*/.vendor.edict-lawpack-build.lock

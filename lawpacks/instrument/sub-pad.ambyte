@@ -1,0 +1,42 @@
+package studio.instrument.voice@1;
+use lawpack studio.instrument@1 digest "sha256:44829d55a3533d7c50a1ce2bfa9d6b54efcb60b975e12f99cbde85d00dadcc48" as inst;
+
+type VoiceRequest = {
+  note: inst.InstrumentNote,
+  warm: Bool,
+  name: Bytes<max=32>
+};
+
+intent design(input: VoiceRequest) returns inst.InstrumentSpec
+ profile inst.compute basis none budget <= inst.budget {
+  let attackMs: U64 = 140;
+  let cutoffHz: U64 = if (input.warm) then 320 else 720;
+  let decayMs: U64 = 420;
+  let detuneCents: U64 = 11;
+  let fmIndex: U64 = if (input.warm) then 180 else 420;
+  let fmRatio: U64 = 2;
+  let lfoDepth: U64 = 260;
+  let lfoHz: U64 = 8;
+  let name: Bytes<max=32> = input.name;
+  let releaseMs: U64 = 950;
+  let resonance: U64 = 280;
+  let subMix: U64 = if (input.note.midi < 48) then 900 else 550;
+  let sustain: U64 = 780;
+  let waveform: U64 = 5;
+  return {
+    attackMs,
+    cutoffHz,
+    decayMs,
+    detuneCents,
+    fmIndex,
+    fmRatio,
+    lfoDepth,
+    lfoHz,
+    name,
+    releaseMs,
+    resonance,
+    subMix,
+    sustain,
+    waveform
+  };
+}

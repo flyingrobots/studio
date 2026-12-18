@@ -1,0 +1,28 @@
+package studio.synth.track@1;
+use lawpack studio.synth@1 digest "sha256:82ad46289b069c0c72fafa47261436f910323d958dfb610fc894b18d526a6076" as synth;
+
+type ComposeInput = {
+  bpm: U64,
+  dark: Bool,
+  notes: List<synth.NoteEvent,max=64>,
+  patches: List<synth.OscillatorPatch,max=8>
+};
+
+intent compose(input: ComposeInput) returns synth.TrackSpec
+ profile synth.compute basis none budget <= synth.budget {
+  let bpm: U64 = if (input.bpm < 50) then 50 else if (input.bpm > 130) then 130 else input.bpm;
+  let damp: U64 = if (input.dark) then 520 else 280;
+  let delay: synth.DelaySpec = { damp, feedback: 580, leftMs: 351, mix: 420, rightMs: 468 };
+  let reverb: synth.ReverbSpec = { damp: 320, mix: 540, roomSize: 820 };
+  let notes: List<synth.NoteEvent,max=64> = input.notes;
+  let patches: List<synth.OscillatorPatch,max=8> = input.patches;
+  let ticksPerBeat: U64 = 4;
+  return {
+    bpm,
+    delay,
+    notes,
+    patches,
+    reverb,
+    ticksPerBeat
+  };
+}
