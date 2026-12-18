@@ -13,7 +13,7 @@ function build(cwd, target) {
   const settings = {
     schema: 'edict.compiler.settings/v1', type: 'compilerSettings', operation: 'build', ...target,
   };
-  const result = execFileSync(join(kit, 'amblicit'), [], {
+  const result = execFileSync(join(kit, 'ambyte'), [], {
     input: JSON.stringify(settings) + '\n', cwd, encoding: 'utf8', timeout: 120000,
   });
   const status = JSON.parse(result.trim().split('\n').at(-1));
