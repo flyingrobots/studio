@@ -11,7 +11,7 @@ const kit = resolve(process.argv[2]);
 const compiler = join(kit, 'ambyte');
 if (!existsSync(compiler)) {
   throw new Error(
-    `Missing compiler binary at ${compiler}. Build it with \`cargo build -p ambyte-cli\` and pass the directory containing \`ambyte\` (for example, \`target/debug\`).`,
+    `Missing compiler binary at ${compiler}. Run \`cargo build -p ambyte-cli\` in the Ambyte checkout, then place the built \`ambyte\` executable in this toolchain directory (or pass a directory such as that checkout's \`target/debug\` with a compatible \`provider/\` directory beside it).`,
   );
 }
 
