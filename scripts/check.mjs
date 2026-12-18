@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,12 +8,18 @@ import assert from 'node:assert/strict';
 const root = fileURLToPath(new URL('../lawpacks/', import.meta.url));
 if (process.argv.length !== 3) throw new Error('Usage: node scripts/check.mjs TOOLCHAIN');
 const kit = resolve(process.argv[2]);
+const compiler = join(kit, 'ambyte');
+if (!existsSync(compiler)) {
+  throw new Error(
+    `Missing compiler binary at ${compiler}. Build it with \`cargo build -p ambyte-cli\` and pass the directory containing \`ambyte\` (for example, \`target/debug\`).`,
+  );
+}
 
 function build(cwd, target) {
   const settings = {
     schema: 'edict.compiler.settings/v1', type: 'compilerSettings', operation: 'build', ...target,
   };
-  const result = execFileSync(join(kit, 'ambyte'), [], {
+  const result = execFileSync(compiler, [], {
     input: JSON.stringify(settings) + '\n', cwd, encoding: 'utf8', timeout: 120000,
   });
   const status = JSON.parse(result.trim().split('\n').at(-1));
