@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,12 +8,19 @@ import assert from 'node:assert/strict';
 const root = fileURLToPath(new URL('../lawpacks/', import.meta.url));
 if (process.argv.length !== 3) throw new Error('Usage: node scripts/check.mjs TOOLCHAIN');
 const kit = resolve(process.argv[2]);
+const compilerName = process.platform === 'win32' ? 'ambyte.exe' : 'ambyte';
+const compiler = join(kit, compilerName);
+if (!existsSync(compiler)) {
+  throw new Error(
+    `Missing compiler binary at ${compiler}. Run \`cargo build -p ambyte-cli\` in the Ambyte checkout, then place the built \`${compilerName}\` executable in this toolchain directory (or pass a directory such as that checkout's \`target/debug\` with a compatible \`provider/\` directory beside it).`,
+  );
+}
 
 function build(cwd, target) {
   const settings = {
     schema: 'edict.compiler.settings/v1', type: 'compilerSettings', operation: 'build', ...target,
   };
-  const result = execFileSync(join(kit, 'amblicit'), [], {
+  const result = execFileSync(compiler, [], {
     input: JSON.stringify(settings) + '\n', cwd, encoding: 'utf8', timeout: 120000,
   });
   const status = JSON.parse(result.trim().split('\n').at(-1));

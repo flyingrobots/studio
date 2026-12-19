@@ -10,7 +10,7 @@ Compose music in [Ambyte](https://github.com/ambyte-lang/ambyte) and render audi
 
 Each example pins its lawpack by manifest digest. The matching application and lawpack JSON files sit beside the example. These coordinates have new identities. Keep the original bundles for programs pinned to earlier coordinates.
 
-To check all three programs, point the checker at an Ambyte toolchain directory containing the `amblicit` executable and a compatible `provider/` for `echo.dpo@1`. Use Node.js 22 or later.
+To check all three programs, point the checker at an Ambyte toolchain directory containing the `ambyte` executable and a compatible `provider/` for `echo.dpo@1`. Use Node.js 22 or later.
 
 ```sh
 node scripts/check.mjs "$AMBYTE_TOOLCHAIN"
