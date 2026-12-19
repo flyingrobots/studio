@@ -8,10 +8,11 @@ import assert from 'node:assert/strict';
 const root = fileURLToPath(new URL('../lawpacks/', import.meta.url));
 if (process.argv.length !== 3) throw new Error('Usage: node scripts/check.mjs TOOLCHAIN');
 const kit = resolve(process.argv[2]);
-const compiler = join(kit, 'ambyte');
+const compilerName = process.platform === 'win32' ? 'ambyte.exe' : 'ambyte';
+const compiler = join(kit, compilerName);
 if (!existsSync(compiler)) {
   throw new Error(
-    `Missing compiler binary at ${compiler}. Run \`cargo build -p ambyte-cli\` in the Ambyte checkout, then place the built \`ambyte\` executable in this toolchain directory (or pass a directory such as that checkout's \`target/debug\` with a compatible \`provider/\` directory beside it).`,
+    `Missing compiler binary at ${compiler}. Run \`cargo build -p ambyte-cli\` in the Ambyte checkout, then place the built \`${compilerName}\` executable in this toolchain directory (or pass a directory such as that checkout's \`target/debug\` with a compatible \`provider/\` directory beside it).`,
   );
 }
 
